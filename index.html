@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opas Assistant</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--bg:#f4f7fb;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#172554,#2563eb);color:#fff;padding:22px max(18px,calc((100% - 1100px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:#ffffff24;display:grid;place-items:center;font-size:22px}
+h1{font-size:23px;margin:0}header p{margin:3px 0 0;color:#dbeafe}
+main{max-width:1100px;margin:22px auto;padding:0 16px}
+.notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;white-space:nowrap;font-weight:650;color:#475569;cursor:pointer}.tab.active{background:var(--blue);border-color:var(--blue);color:white}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 14px #0f172a08}
+.card h2{font-size:18px;margin:0 0 14px}.field{margin:11px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:5px;color:#334155}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:76px;resize:vertical}
+button{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:#fff;font:650 14px system-ui;cursor:pointer}button.secondary{background:#eaf0ff;color:#1d4ed8}button.danger{background:#fee2e2;color:#991b1b}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.muted{color:var(--muted);font-size:13px}.list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:11px;padding:12px}.itemtop{display:flex;justify-content:space-between;gap:12px;align-items:start}.pill{font-size:11px;font-weight:700;border-radius:30px;padding:4px 8px;background:#eff6ff;color:#1d4ed8}.pill.done{background:#dcfce7;color:#166534}.pill.closed{background:#f1f5f9;color:#475569}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:600px){header{padding:18px}h1{font-size:20px}main{margin:14px auto}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><h1>Opas Assistant</h1><p>Office Kitchen & Meeting Room Portal</p></div></div></header>
+<main>
+<div class="notice" id="setupNotice">Demo mode: add your Supabase project URL and anon key in <b>app.js</b> to enable shared live data for everyone.</div>
+<nav class="tabs">
+<button class="tab active" data-tab="kitchen">Kitchen Order</button>
+<button class="tab" data-tab="guest">Guest Service</button>
+<button class="tab" data-tab="meeting">Meeting Room</button>
+<button class="tab" data-tab="admin">Admin</button>
+</nav>
+<section class="panel active" id="kitchen">
+<div class="grid">
+<div class="card"><h2>Place Kitchen Order</h2><form id="orderForm">
+<div class="field"><label>Your name *</label><input name="person" required placeholder="Enter your name"></div>
+<div class="field"><label>Department / Team</label><input name="department" placeholder="e.g. Accounts"></div>
+<div class="field"><label>Lunch choice *</label><select name="meal" required><option value="">Select lunch</option><option>Regular Lunch</option><option>Special Lunch</option><option>Vegetarian Lunch</option><option>Other</option></select></div>
+<div class="field"><label>Quantity *</label><input name="qty" type="number" min="1" value="1" required></div>
+<div class="field"><label>Note</label><textarea name="note" placeholder="Any special instruction"></textarea></div>
+<button type="submit">Submit Order</button></form></div>
+<div class="card"><h2>Today's Kitchen Orders</h2><p class="muted">Orders submitted by office team members.</p><div id="orders" class="list"><div class="empty">Loading orders…</div></div></div>
+</div></section>
+<section class="panel" id="guest"><div class="grid">
+<div class="card"><h2>Guest Tea / Coffee / Lunch</h2><form id="guestForm">
+<div class="field"><label>Requested by *</label><input name="person" required placeholder="Your name"></div>
+<div class="field"><label>Guest / Company</label><input name="guest" placeholder="Guest name or company"></div>
+<div class="field"><label>Service *</label><select name="service" required><option value="">Select service</option><option>Tea</option><option>Coffee</option><option>Lunch</option><option>Tea & Coffee</option><option>Lunch + Tea/Coffee</option></select></div>
+<div class="field"><label>Quantity / Number of guests *</label><input name="qty" type="number" min="1" value="1" required></div>
+<div class="field"><label>Required date & time</label><input name="when" type="datetime-local"></div>
+<div class="field"><label>Note</label><textarea name="note"></textarea></div>
+<button type="submit">Submit Guest Request</button></form></div>
+<div class="card"><h2>Guest Requests</h2><div id="guests" class="list"><div class="empty">Loading requests…</div></div></div>
+</div></section>
+<section class="panel" id="meeting"><div class="grid">
+<div class="card"><h2>Book Meeting Room</h2><form id="meetingForm">
+<div class="field"><label>Booked by *</label><input name="person" required placeholder="Your name"></div>
+<div class="field"><label>Department / Team</label><input name="department"></div>
+<div class="field"><label>Meeting title *</label><input name="title" required placeholder="Meeting subject"></div>
+<div class="field"><label>Room *</label><select name="room" required><option value="">Select room</option><option>Meeting Room 1</option><option>Meeting Room 2</option><option>Conference Room</option></select></div>
+<div class="field"><label>Start *</label><input name="start_at" type="datetime-local" required></div>
+<div class="field"><label>End *</label><input name="end_at" type="datetime-local" required></div>
+<div class="field"><label>Participants</label><input name="participants" type="number" min="1" value="2"></div>
+<button type="submit">Book Meeting Room</button></form></div>
+<div class="card"><h2>Meeting Schedule & Status</h2><div id="meetings" class="list"><div class="empty">Loading meetings…</div></div></div>
+</div></section>
+<section class="panel" id="admin"><div class="grid">
+<div class="card"><h2>Admin Overview</h2><p class="muted">This starter version shows shared requests. Admin actions are intentionally open; add authentication and restrict permissions before using it for sensitive office operations.</p><div id="summary" class="list"></div></div>
+<div class="card"><h2>Connection</h2><div id="connection" class="muted">Checking database connection…</div><p class="muted">To make all employees see the same live data, connect a Supabase project using the setup guide included in this package.</p></div>
+</div></section>
+</main><footer>Opas Assistant · Office Services Portal</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body></html>
