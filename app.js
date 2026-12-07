@@ -1,8 +1,8 @@
 // 1) Create a free project at https://supabase.com
 // 2) Paste your Project URL and anon/public key below.
 // 3) Run supabase-setup.sql in Supabase SQL Editor.
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = " https://Opas Assistant.supabase.co";
+const SUPABASE_ANON_KEY = " OpasAssistant-publishable-key";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
 const db = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const $ = id => document.getElementById(id);
