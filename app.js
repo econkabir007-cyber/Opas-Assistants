@@ -1,7 +1,7 @@
 // 1) Create a free project at https://supabase.com
 // 2) Paste your Project URL and anon/public key below.
 // 3) Run supabase-setup.sql in Supabase SQL Editor.
-const SUPABASE_URL = "  https://cgogfksuxahkijrhyews.supabase.co";
+const SUPABASE_URL = "https://cgogfksuxahkijrhyews.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_iPzMMZM8gbgdA0tM5IbapA_9PH7RGFi";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
 const db = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
